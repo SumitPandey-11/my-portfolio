@@ -8,55 +8,68 @@ export interface Project {
 }
 
 export type SkillCategory =
-  | "Programming & Backend"
-  | "Databases"
-  | "Data Science & Analytics"
-  | "AI, NLP & Machine Learning"
+  | "Programming Languages"
+  | "Backend Development"
+  | "Frontend Development"
+  | "Data Analytics and Visualization"
+  | "Database Management"
+  | "Artificial Intelligence and NLP"
   | "Developer Tools";
 
 export type SkillIconKey =
   | "python"
-  | "java"
-  | "sql"
+  | "javascript"
+  | "typescript"
   | "django"
   | "fastapi"
-  | "rest-api"
+  | "rest-apis"
   | "html5"
   | "css3"
-  | "streamlit"
-  | "postgresql"
-  | "mysql"
-  | "sqlite"
+  | "react"
+  | "excel"
+  | "power-bi"
+  | "power-query"
+  | "dax"
   | "pandas"
   | "numpy"
   | "matplotlib"
   | "plotly"
-  | "power-bi"
-  | "excel"
-  | "llm"
-  | "nlp"
+  | "data-cleaning"
+  | "data-visualization"
+  | "data-wrangling"
+  | "postgresql"
+  | "mysql"
+  | "groq"
+  | "ollama"
   | "sentence-transformers"
   | "faiss"
   | "spacy"
   | "nltk"
-  | "random-forest"
+  | "pymupdf"
+  | "llm-integration"
+  | "semantic-search"
   | "git"
   | "github"
   | "vscode"
-  | "jupyter"
-  | "agile";
+  | "jupyter";
 
 export interface Skill {
   name: string;
   category: SkillCategory;
   icon: SkillIconKey;
-  description: string;
   color: string;
 }
 
 export interface SkillGroup {
   category: SkillCategory;
   items: Skill[];
+}
+
+export interface CloudLearningData {
+  provider: string;
+  status: string;
+  courseNote: string;
+  topics: string[];
 }
 
 export interface ExperienceItem {
@@ -67,11 +80,19 @@ export interface ExperienceItem {
   tech: string[];
 }
 
+export interface EducationMetric {
+  label: string;
+  value: string;
+}
+
 export interface Education {
-  degree: string;
-  institution: string;
-  year: string;
-  score: string;
+  qualification: string;
+  title: string;
+  subtitle?: string;
+  university?: string;
+  institution?: string;
+  status?: string;
+  metrics: EducationMetric[];
 }
 
 export interface Certification {

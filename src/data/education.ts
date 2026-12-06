@@ -1,23 +1,30 @@
-import type { Education, Certification } from "../types";
+import type { Certification, Education } from "../types";
 
 export const education: Education[] = [
   {
-    degree: "B.Sc. Information Technology",
-    institution: "Shree Shankar Narayana College, Mumbai",
-    year: "2026",
-    score: "CGPA: 7.67",
+    qualification: "Graduation",
+    title: "B.Sc. Information Technology",
+    subtitle: "Bachelor of Science in Information Technology (B.Sc. IT)",
+    university: "University of Mumbai",
+    institution: "Shankar Narayan College",
+    status: "Graduated",
+    metrics: [{ label: "CGPI", value: "7.67" }],
   },
   {
-    degree: "12th – HSC Science",
-    institution: "Vidya Varidhi Vidyalaya Jr. College",
-    year: "2023",
-    score: "62.5%",
+    qualification: "HSC • 12th",
+    title: "Higher Secondary Certificate (12th)",
+    metrics: [
+      { label: "Overall", value: "62.50%" },
+      { label: "Mathematics", value: "83/100" },
+    ],
   },
   {
-    degree: "10th – SSC",
-    institution: "Vidya Varidhi Vidyalaya",
-    year: "2021",
-    score: "79%",
+    qualification: "SSC • 10th",
+    title: "Secondary School Certificate (10th)",
+    metrics: [
+      { label: "Overall", value: "79%" },
+      { label: "Mathematics", value: "82/100" },
+    ],
   },
 ];
 
@@ -43,4 +50,3 @@ export const certifications: Certification[] = [
     date: "Aug 2024",
   },
 ];
-

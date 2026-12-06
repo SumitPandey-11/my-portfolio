@@ -1,260 +1,249 @@
-import type { Skill, SkillCategory, SkillGroup } from "../types";
+import type {
+  CloudLearningData,
+  Skill,
+  SkillCategory,
+  SkillGroup,
+} from "../types";
 
 export const skills: Skill[] = [
-  // Programming & Backend
+  // A. Programming Languages
   {
     name: "Python",
-    category: "Programming & Backend",
+    category: "Programming Languages",
     icon: "python",
-    description:
-      "Used Python to build DocuQuery, ResumeIQ and the Advanced Fitness Tracker.",
     color: "#3776AB",
   },
   {
-    name: "Java",
-    category: "Programming & Backend",
-    icon: "java",
-    description:
-      "Understanding of object-oriented programming, classes, objects and core programming fundamentals.",
-    color: "#ED8B00",
+    name: "JavaScript",
+    category: "Programming Languages",
+    icon: "javascript",
+    color: "#C9A200",
   },
   {
-    name: "SQL",
-    category: "Programming & Backend",
-    icon: "sql",
-    description:
-      "Used database queries and relational database concepts for structured data management.",
-    color: "#336791",
+    name: "TypeScript",
+    category: "Programming Languages",
+    icon: "typescript",
+    color: "#3178C6",
   },
+
+  // B. Backend Development
   {
     name: "Django",
-    category: "Programming & Backend",
+    category: "Backend Development",
     icon: "django",
-    description:
-      "Used Django to develop ResumeIQ's backend workflows and resume analysis features.",
     color: "#092E20",
   },
   {
     name: "FastAPI",
-    category: "Programming & Backend",
+    category: "Backend Development",
     icon: "fastapi",
-    description:
-      "A Python framework for building high-performance REST APIs and backend services.",
     color: "#009688",
   },
   {
-    name: "REST API",
-    category: "Programming & Backend",
-    icon: "rest-api",
-    description:
-      "Understand API communication and backend workflows for exchanging application data.",
+    name: "REST APIs",
+    category: "Backend Development",
+    icon: "rest-apis",
     color: "#8A6D1A",
   },
+
+  // C. Frontend Development
   {
     name: "HTML5",
-    category: "Programming & Backend",
+    category: "Frontend Development",
     icon: "html5",
-    description: "Used to structure web pages and application interfaces.",
     color: "#E34F26",
   },
   {
     name: "CSS3",
-    category: "Programming & Backend",
+    category: "Frontend Development",
     icon: "css3",
-    description:
-      "Used to style web pages with layouts, spacing and responsive design.",
     color: "#1572B6",
   },
   {
-    name: "Streamlit",
-    category: "Programming & Backend",
-    icon: "streamlit",
-    description:
-      "Used to build the interactive interface of the Advanced Fitness Tracker.",
-    color: "#FF4B4B",
+    name: "React",
+    category: "Frontend Development",
+    icon: "react",
+    color: "#087EA4",
+  },
+  {
+    name: "TypeScript",
+    category: "Frontend Development",
+    icon: "typescript",
+    color: "#3178C6",
   },
 
-  // Databases
+  // D. Data Analytics and Visualization
   {
-    name: "PostgreSQL",
-    category: "Databases",
-    icon: "postgresql",
-    description:
-      "Relational database technology used in the ResumeIQ project workflow.",
-    color: "#4169E1",
+    name: "Microsoft Excel",
+    category: "Data Analytics and Visualization",
+    icon: "excel",
+    color: "#217346",
   },
   {
-    name: "MySQL",
-    category: "Databases",
-    icon: "mysql",
-    description:
-      "Relational database used to store and manage structured application data.",
-    color: "#4479A1",
+    name: "Power BI (Basic)",
+    category: "Data Analytics and Visualization",
+    icon: "power-bi",
+    color: "#D97706",
   },
   {
-    name: "SQLite",
-    category: "Databases",
-    icon: "sqlite",
-    description:
-      "Lightweight relational database suitable for local application storage and testing.",
-    color: "#003B57",
+    name: "Power Query",
+    category: "Data Analytics and Visualization",
+    icon: "power-query",
+    color: "#2563EB",
   },
-
-  // Data Science & Analytics
+  {
+    name: "DAX",
+    category: "Data Analytics and Visualization",
+    icon: "dax",
+    color: "#8A6D1A",
+  },
   {
     name: "Pandas",
-    category: "Data Science & Analytics",
+    category: "Data Analytics and Visualization",
     icon: "pandas",
-    description:
-      "Used to clean, transform and process fitness and sales datasets.",
     color: "#150458",
   },
   {
     name: "NumPy",
-    category: "Data Science & Analytics",
+    category: "Data Analytics and Visualization",
     icon: "numpy",
-    description:
-      "Used for numerical operations and array-based data processing in Python.",
     color: "#013243",
   },
   {
     name: "Matplotlib",
-    category: "Data Science & Analytics",
+    category: "Data Analytics and Visualization",
     icon: "matplotlib",
-    description: "Used to create charts and visualize numerical data.",
     color: "#11557C",
   },
   {
     name: "Plotly",
-    category: "Data Science & Analytics",
+    category: "Data Analytics and Visualization",
     icon: "plotly",
-    description:
-      "Used to create interactive visualizations for the Fitness Tracker and dashboards.",
     color: "#3F4F75",
   },
   {
-    name: "Power BI",
-    category: "Data Science & Analytics",
-    icon: "power-bi",
-    description:
-      "Created an interactive Mobile Sales Dashboard to analyze business performance.",
-    color: "#D97706",
+    name: "Data Cleaning",
+    category: "Data Analytics and Visualization",
+    icon: "data-cleaning",
+    color: "#0D9488",
   },
   {
-    name: "Excel",
-    category: "Data Science & Analytics",
-    icon: "excel",
-    description:
-      "Used for data organization, analysis and spreadsheet-based reporting.",
-    color: "#217346",
+    name: "Data Visualization",
+    category: "Data Analytics and Visualization",
+    icon: "data-visualization",
+    color: "#B45309",
+  },
+  {
+    name: "Data Wrangling",
+    category: "Data Analytics and Visualization",
+    icon: "data-wrangling",
+    color: "#4338CA",
   },
 
-  // AI, NLP & Machine Learning
+  // E. Database Management
   {
-    name: "LLM Integration",
-    category: "AI, NLP & Machine Learning",
-    icon: "llm",
-    description:
-      "Integrated Ollama with DocuQuery to generate answers from retrieved PDF content.",
+    name: "PostgreSQL",
+    category: "Database Management",
+    icon: "postgresql",
+    color: "#4169E1",
+  },
+  {
+    name: "MySQL",
+    category: "Database Management",
+    icon: "mysql",
+    color: "#4479A1",
+  },
+
+  // F. Artificial Intelligence and NLP
+  {
+    name: "Groq API",
+    category: "Artificial Intelligence and NLP",
+    icon: "groq",
+    color: "#EA580C",
+  },
+  {
+    name: "Ollama",
+    category: "Artificial Intelligence and NLP",
+    icon: "ollama",
     color: "#111111",
   },
   {
-    name: "NLP",
-    category: "AI, NLP & Machine Learning",
-    icon: "nlp",
-    description:
-      "Applied natural language processing concepts to resume analysis and document understanding.",
-    color: "#6D28D9",
-  },
-  {
     name: "Sentence Transformers",
-    category: "AI, NLP & Machine Learning",
+    category: "Artificial Intelligence and NLP",
     icon: "sentence-transformers",
-    description:
-      "Generated text embeddings for semantic document retrieval in DocuQuery.",
     color: "#D97706",
   },
   {
     name: "FAISS",
-    category: "AI, NLP & Machine Learning",
+    category: "Artificial Intelligence and NLP",
     icon: "faiss",
-    description:
-      "Used similarity search to retrieve relevant document chunks in DocuQuery.",
     color: "#0284C7",
   },
   {
     name: "spaCy",
-    category: "AI, NLP & Machine Learning",
+    category: "Artificial Intelligence and NLP",
     icon: "spacy",
-    description:
-      "NLP library for processing text and extracting linguistic information.",
     color: "#09A3D5",
   },
   {
     name: "NLTK",
-    category: "AI, NLP & Machine Learning",
+    category: "Artificial Intelligence and NLP",
     icon: "nltk",
-    description:
-      "Python toolkit for tokenization and other natural language processing tasks.",
     color: "#0D9488",
   },
   {
-    name: "Random Forest",
-    category: "AI, NLP & Machine Learning",
-    icon: "random-forest",
-    description:
-      "Used a Random Forest model in the Advanced Fitness Tracker for prediction.",
-    color: "#16A34A",
+    name: "PyMuPDF",
+    category: "Artificial Intelligence and NLP",
+    icon: "pymupdf",
+    color: "#DC2626",
+  },
+  {
+    name: "LLM Integration",
+    category: "Artificial Intelligence and NLP",
+    icon: "llm-integration",
+    color: "#6D28D9",
+  },
+  {
+    name: "Semantic Search",
+    category: "Artificial Intelligence and NLP",
+    icon: "semantic-search",
+    color: "#0369A1",
   },
 
-  // Developer Tools
+  // H. Developer Tools
   {
     name: "Git",
     category: "Developer Tools",
     icon: "git",
-    description:
-      "Used version control to track project changes and manage development work.",
     color: "#F05032",
   },
   {
     name: "GitHub",
     category: "Developer Tools",
     icon: "github",
-    description:
-      "Used to maintain and showcase project source code and repositories.",
     color: "#181717",
   },
   {
     name: "VS Code",
     category: "Developer Tools",
     icon: "vscode",
-    description:
-      "Used as the primary code editor for Python and web development projects.",
     color: "#007ACC",
   },
   {
     name: "Jupyter Notebook",
     category: "Developer Tools",
     icon: "jupyter",
-    description:
-      "Used for interactive Python coding, data exploration and experimentation.",
     color: "#F37626",
-  },
-  {
-    name: "Agile",
-    category: "Developer Tools",
-    icon: "agile",
-    description:
-      "Familiarity with iterative development, task planning and continuous improvement.",
-    color: "#8A6D1A",
   },
 ];
 
 const categoryOrder: SkillCategory[] = [
-  "Programming & Backend",
-  "Databases",
-  "Data Science & Analytics",
-  "AI, NLP & Machine Learning",
+  "Programming Languages",
+  "Backend Development",
+  "Frontend Development",
+  "Data Analytics and Visualization",
+  "Database Management",
+  "Artificial Intelligence and NLP",
   "Developer Tools",
 ];
 
@@ -262,3 +251,16 @@ export const skillGroups: SkillGroup[] = categoryOrder.map((category) => ({
   category,
   items: skills.filter((skill) => skill.category === category),
 }));
+
+export const cloudLearning: CloudLearningData = {
+  provider: "AWS — Currently Learning",
+  status: "In Progress",
+  courseNote: "AWS Skill Builder Generative AI course is currently in progress.",
+  topics: [
+    "AWS Cloud Fundamentals",
+    "AWS Core Services",
+    "AWS IAM Fundamentals",
+    "Cloud Computing Concepts",
+    "AWS Generative AI Fundamentals",
+  ],
+};
