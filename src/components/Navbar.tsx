@@ -4,9 +4,21 @@ import { site } from "../site";
 export default function Navbar() {
   const [solid, setSolid] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("hero-section");
 
   const handleScroll = useCallback(() => {
-    setSolid(window.scrollY > 300);
+    setSolid(window.scrollY > 50);
+
+    // Active link highlighting
+    const sections = site.nav.map((item) => item.href.substring(1));
+    let current = "";
+    for (const section of sections) {
+      const el = document.getElementById(section);
+      if (el && window.scrollY >= el.offsetTop - 100) {
+        current = section;
+      }
+    }
+    if (current) setActiveSection(current);
   }, []);
 
   useEffect(() => {
@@ -16,34 +28,47 @@ export default function Navbar() {
   }, [handleScroll]);
 
   return (
-    <div className={`site-header ${solid ? "nav-solid" : ""}`}>
+    <header className={`site-header ${solid ? "nav-solid" : ""}`}>
       <div className="nav-inner">
-        <a href="#hero-section" className="site-logo-text">
+        <a href="#hero-section" className="site-logo-text" aria-label="Home">
           <img
             src="/signature.png"
-            alt="Sumit"
+            alt="Sumit Pandey Signature"
             className="signature-logo"
+            width="120"
+            height="45"
           />
         </a>
 
-        <ul className="main-nav">
-          {site.nav.map((item) => (
-            <li key={item.href}>
-              <a href={item.href}>{item.label}</a>
-            </li>
-          ))}
-        </ul>
+        <nav aria-label="Main Navigation">
+          <ul className="main-nav">
+            {site.nav.map((item) => {
+              const sectionId = item.href.substring(1);
+              return (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className={activeSection === sectionId ? "active" : ""}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
 
         <button
           className="mobile-nav-trigger"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle navigation"
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? "✕" : "☰"}
         </button>
       </div>
 
-      <div className={`mobile-nav ${mobileOpen ? "open" : ""}`}>
+      <nav className={`mobile-nav ${mobileOpen ? "open" : ""}`} aria-label="Mobile Navigation">
         <ul>
           {site.nav.map((item) => (
             <li key={item.href}>
@@ -53,7 +78,7 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-      </div>
-    </div>
+      </nav>
+    </header>
   );
 }

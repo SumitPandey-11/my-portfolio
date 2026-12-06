@@ -1,12 +1,11 @@
 export const site = {
   name: "Sumit Pandey",
-  role: "Software Developer",
   email: "sumitpandeyji9@gmail.com",
-  phone: "+91 9022425180",
+  phone: "+919022425180",
   location: "Mumbai, Maharashtra",
   github: "https://github.com/Sumitpandey-11",
-  linkedin: "https://www.linkedin.com/in/sumit-pandey-018137296",
-  resume: "/Sumit_Pandey_Resume.pdf",
+  linkedin: "https://linkedin.com/in/sumit-pandey-018137296",
+  resume: "/assets/Sumit_Pandey_Resume.pdf",
   nav: [
     { label: "Home", href: "#hero-section" },
     { label: "About", href: "#about-section" },
@@ -16,4 +15,4 @@ export const site = {
     { label: "Education", href: "#education-section" },
     { label: "Contact", href: "#contact-section" },
   ],
-} as const;
+};

@@ -7,13 +7,55 @@ export interface Project {
   year: string;
 }
 
+export type SkillCategory =
+  | "Programming & Backend"
+  | "Databases"
+  | "Data Science & Analytics"
+  | "AI, NLP & Machine Learning"
+  | "Developer Tools";
+
+export type SkillIconKey =
+  | "python"
+  | "java"
+  | "sql"
+  | "django"
+  | "fastapi"
+  | "rest-api"
+  | "html5"
+  | "css3"
+  | "streamlit"
+  | "postgresql"
+  | "mysql"
+  | "sqlite"
+  | "pandas"
+  | "numpy"
+  | "matplotlib"
+  | "plotly"
+  | "power-bi"
+  | "excel"
+  | "llm"
+  | "nlp"
+  | "sentence-transformers"
+  | "faiss"
+  | "spacy"
+  | "nltk"
+  | "random-forest"
+  | "git"
+  | "github"
+  | "vscode"
+  | "jupyter"
+  | "agile";
+
 export interface Skill {
   name: string;
-  icon: string; // emoji or text fallback
+  category: SkillCategory;
+  icon: SkillIconKey;
+  description: string;
+  color: string;
 }
 
 export interface SkillGroup {
-  category: string;
+  category: SkillCategory;
   items: Skill[];
 }
 

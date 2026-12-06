@@ -34,34 +34,26 @@ export default function Hero() {
   return (
     <div className="hero-section">
       <div className="hero-container">
-        {/* Left: Text */}
+        {/* Left Side: Text */}
         <div className="hero-text">
-          <div className="section-heading">
-            <h1 className="hero-title">{hero.greeting}</h1>
-            <h1 className="hero-typed">
-              {displayText}
-              <span className="typed-cursor">|</span>
-            </h1>
-          </div>
+          <div className="hero-line"></div>
+
+          <h1 className="hero-title">{hero.greeting}</h1>
+
+          <h1 className="hero-typed">
+            {displayText}
+            <span className="typed-cursor">|</span>
+          </h1>
         </div>
 
-        {/* Right: Image */}
+        {/* Right Side: Image */}
         <div className="hero-image-wrapper">
           <img
-            src={hero.image}
+            src={hero.image || "/Sumit_Pandey.png"}
             alt="Sumit Pandey"
             className="hero-image"
           />
         </div>
-      </div>
-
-      {/* Tagline below */}
-      <div className="hero-tagline-section">
-        <h3
-          className="about-tagline animate-on-scroll"
-          dangerouslySetInnerHTML={{ __html: hero.tagline }}
-        />
-        <p className="about-description">{hero.taglineSub}</p>
       </div>
     </div>
   );
