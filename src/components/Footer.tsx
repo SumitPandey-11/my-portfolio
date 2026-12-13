@@ -1,3 +1,4 @@
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { site } from "../site";
 
 export default function Footer() {
@@ -14,7 +15,7 @@ export default function Footer() {
               title="GitHub"
               aria-label="GitHub"
             >
-              ⌨
+              <FaGithub />
             </a>
           </li>
           <li>
@@ -25,7 +26,7 @@ export default function Footer() {
               title="LinkedIn"
               aria-label="LinkedIn"
             >
-              🔗
+              <FaLinkedinIn />
             </a>
           </li>
         </ul>

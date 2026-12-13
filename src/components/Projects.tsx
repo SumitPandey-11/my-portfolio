@@ -19,9 +19,13 @@ export default function Projects() {
               data-delay={String(0.1 + i * 0.15)}
             >
               <div className="project-image">
-                <span className="project-image-placeholder">
-                  {project.tags[0]?.charAt(0) || "📁"}
-                </span>
+                <span className="project-year-chip">{project.year}</span>
+                <div className="project-cover-text">
+                  <span className="project-image-placeholder">
+                    {project.tags[0]?.charAt(0) || "📁"}
+                  </span>
+                  <span className="project-main-tech">{project.tags[0]}</span>
+                </div>
               </div>
               <div className="project-content">
                 <h4 className="project-title">{project.title}</h4>

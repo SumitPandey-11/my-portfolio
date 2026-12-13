@@ -18,20 +18,22 @@ export default function Experience() {
           {experience.map((item, i) => (
             <div key={i} className="timeline-item">
               <div className="timeline-marker" />
-              <span className="timeline-date">{item.period}</span>
-              <div className="timeline-role">{item.role}</div>
-              <div className="timeline-company">{item.company}</div>
-              <ul className="timeline-bullets">
-                {item.bullets.map((bullet, bi) => (
-                  <li key={bi}>{bullet}</li>
-                ))}
-              </ul>
-              <div className="timeline-tech-tags">
-                {item.tech.map((t) => (
-                  <span key={t} className="timeline-tech-tag">
-                    {t}
-                  </span>
-                ))}
+              <div className="timeline-content">
+                <span className="timeline-date">{item.period}</span>
+                <div className="timeline-role">{item.role}</div>
+                <div className="timeline-company">{item.company}</div>
+                <ul className="timeline-bullets">
+                  {item.bullets.map((bullet, bi) => (
+                    <li key={bi}>{bullet}</li>
+                  ))}
+                </ul>
+                <div className="timeline-tech-tags">
+                  {item.tech.map((t) => (
+                    <span key={t} className="timeline-tech-tag">
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           ))}

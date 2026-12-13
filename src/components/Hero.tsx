@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { LuMail } from "react-icons/lu";
 import { hero } from "../data/hero";
+import { site } from "../site";
 
 export default function Hero() {
   const [displayText, setDisplayText] = useState("");
@@ -38,12 +41,50 @@ export default function Hero() {
         <div className="hero-text">
           <div className="hero-line"></div>
 
+          <p className="hero-kicker">
+            <span className="status-dot" />
+            Open to opportunities
+          </p>
+
           <h1 className="hero-title">{hero.greeting}</h1>
 
           <h1 className="hero-typed">
             {displayText}
             <span className="typed-cursor">|</span>
           </h1>
+
+          <div className="hero-cta-row">
+            <a href="#projects-section" className="hero-btn hero-btn-primary">
+              View Projects →
+            </a>
+            <a href={site.resume} className="hero-btn hero-btn-ghost">
+              Download Resume ↓
+            </a>
+          </div>
+
+          <div className="hero-socials">
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <FaLinkedinIn />
+            </a>
+            <a
+              href={site.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <FaGithub />
+            </a>
+            <a href={`mailto:${site.email}`} aria-label="Email" title="Email">
+              <LuMail />
+            </a>
+          </div>
         </div>
 
         {/* Right Side: Image */}
