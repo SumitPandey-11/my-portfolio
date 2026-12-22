@@ -1,8 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Preloader from "./components/Preloader";
 import PageBorder from "./components/PageBorder";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import { track } from "./analytics";
 import About from "./components/About";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
@@ -15,6 +16,8 @@ import Footer from "./components/Footer";
 import ScrollUpButton from "./components/ScrollUpButton";
 
 export default function App() {
+  const contact = useRef<{ requestResume(): void }>(null);
+
   useEffect(() => {
     // Intersection observer for scroll animations (replaces WOW.js)
     const observer = new IntersectionObserver(
@@ -50,7 +53,10 @@ export default function App() {
       <div className="page-wrapper">
         <header id="hero-section">
           <Navbar />
-          <Hero />
+          <Hero onRequestResume={() => {
+            track("resume_request");
+            contact.current?.requestResume();
+          }} />
         </header>
         <main>
           <About />
@@ -60,7 +66,7 @@ export default function App() {
           <EducationSection />
           <Blog />
           <LinkedInSection />
-          <Contact />
+          <Contact ref={contact} />
         </main>
         <Footer />
       </div>

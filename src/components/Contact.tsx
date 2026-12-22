@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useImperativeHandle, useRef, useState } from "react";
 import {
   LuArrowUpRight,
   LuCheck,
@@ -65,7 +65,8 @@ function buildEncodedEmailParams(data: ContactFormData) {
   return { subject, body };
 }
 
-export default function Contact() {
+export default function Contact({ ref }: { ref: React.Ref<{ requestResume(): void }> }) {
+  const section = useRef<HTMLElement>(null);
   const [form, setForm] = useState<ContactFormData>({
     name: "",
     email: "",
@@ -75,6 +76,19 @@ export default function Contact() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [feedback, setFeedback] = useState<ActionFeedback>(null);
   const [copied, setCopied] = useState(false);
+
+  useImperativeHandle(ref, () => ({
+    requestResume() {
+      setForm((prev) => ({
+        ...prev,
+        subject: "Request for Updated Resume",
+        message: "Hi Sumit, I would like to request your latest updated resume for a potential career opportunity. Please share it with me via email.",
+      }));
+      setErrors({});
+      setFeedback(null);
+      section.current?.scrollIntoView({ behavior: "smooth" });
+    },
+  }), []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -155,7 +169,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact-section" className="contact-section">
+    <section ref={section} id="contact-section" className="contact-section">
       <div className="row">
         <div className="section-heading text-center contact-header">
           <h3>LET&apos;S CONNECT</h3>

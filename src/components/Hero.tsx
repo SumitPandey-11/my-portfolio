@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import { LuMail } from "react-icons/lu";
+import { LuDownload, LuMail } from "react-icons/lu";
 import { hero } from "../data/hero";
 import { site } from "../site";
 
-export default function Hero() {
+export default function Hero({ onRequestResume }: { onRequestResume: () => void }) {
   const [displayText, setDisplayText] = useState("");
   const [stringIndex, setStringIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
@@ -57,9 +57,14 @@ export default function Hero() {
             <a href="#projects-section" className="hero-btn hero-btn-primary">
               View Projects →
             </a>
-            <a href={site.resume} className="hero-btn hero-btn-ghost">
-              Download Resume ↓
-            </a>
+            <div className="hero-resume-actions">
+              <a href={site.resume} download className="hero-btn hero-btn-primary">
+                <LuDownload aria-hidden="true" /> Download Resume
+              </a>
+              <button type="button" onClick={onRequestResume} className="hero-btn hero-btn-ghost">
+                <LuMail aria-hidden="true" /> Update Resume
+              </button>
+            </div>
           </div>
 
           <div className="hero-socials">

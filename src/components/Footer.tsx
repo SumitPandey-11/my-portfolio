@@ -1,11 +1,16 @@
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { site } from "../site";
+import AnalyticsConsent from "./AnalyticsConsent";
+import { analyticsAvailable } from "../analytics";
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-inner">
-        <p>Made with ❤ by {site.name.split(" ")[0]}</p>
+        <div>
+          <p>Made with ❤ by {site.name.split(" ")[0]}</p>
+          {analyticsAvailable && <AnalyticsConsent />}
+        </div>
         <ul className="social-icons">
           <li>
             <a

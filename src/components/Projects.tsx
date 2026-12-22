@@ -1,4 +1,5 @@
 import { projects } from "../data/projects";
+import { track } from "../analytics";
 
 export default function Projects() {
   return (
@@ -28,7 +29,21 @@ export default function Projects() {
                 </div>
               </div>
               <div className="project-content">
-                <h4 className="project-title">{project.title}</h4>
+                <h4 className="project-title">
+                  <button className="project-open" aria-haspopup="dialog" onClick={() => {
+                    const dialog = document.getElementById(`project-${i}`);
+                    if (dialog instanceof HTMLDialogElement) {
+                      dialog.showModal();
+                      track("project_view");
+                    }
+                  }}>{project.title}</button>
+                </h4>
+                <dialog className="project-details" id={`project-${i}`} aria-label={project.title}>
+                  <h4>{project.title} · {project.year}</h4>
+                  <p>{project.description}</p>
+                  <p>{project.tags.join(" · ")}</p>
+                  <form method="dialog"><button>Close</button></form>
+                </dialog>
                 <p className="project-desc">{project.description}</p>
                 <div className="project-tags">
                   {project.tags.map((tag) => (
@@ -38,6 +53,12 @@ export default function Projects() {
                   ))}
                 </div>
                 <div className="project-buttons">
+                  {project.liveUrl && (
+                    <a href={project.liveUrl} className="project-btn" target="_blank"
+                      rel="noopener noreferrer" onClick={() => track("project_demo_click")}>
+                      Live demo
+                    </a>
+                  )}
                   {project.repoUrl && (
                     <a
                       href={project.repoUrl}
