@@ -8,6 +8,7 @@ import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Experience from "./components/Experience";
 import EducationSection from "./components/Education";
+import Blog from "./components/Blog";
 import LinkedInSection from "./components/LinkedInSection";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -57,6 +58,7 @@ export default function App() {
           <Skills />
           <Experience />
           <EducationSection />
+          <Blog />
           <LinkedInSection />
           <Contact />
         </main>

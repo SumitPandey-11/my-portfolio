@@ -1,5 +1,6 @@
+import type { CSSProperties } from "react";
 import type { IconType } from "react-icons";
-import { FaFileExcel } from "react-icons/fa";
+import { FaFileExcel, FaJava } from "react-icons/fa";
 import {
   SiCss,
   SiDjango,
@@ -8,7 +9,6 @@ import {
   SiGithub,
   SiHtml5,
   SiHuggingface,
-  SiJavascript,
   SiJupyter,
   SiMysql,
   SiNumpy,
@@ -42,7 +42,7 @@ import type { Skill, SkillIconKey } from "../types";
 
 const iconMap: Record<SkillIconKey, IconType> = {
   python: SiPython,
-  javascript: SiJavascript,
+  java: FaJava,
   typescript: SiTypescript,
   django: SiDjango,
   fastapi: SiFastapi,
@@ -89,7 +89,7 @@ export default function SkillCard({ skill }: SkillCardProps) {
     <div className="skill-card" title={`${skill.name} — ${skill.category}`}>
       <span
         className="skill-icon"
-        style={{ color: skill.color }}
+        style={{ "--brand-color": skill.color } as CSSProperties}
         aria-hidden="true"
       >
         <Icon size={30} />

@@ -13,6 +13,7 @@ export const site = {
     { label: "Skills", href: "#skills-section" },
     { label: "Experience", href: "#experience-section" },
     { label: "Education", href: "#education-section" },
+    { label: "Blog", href: "#blog" },
     { label: "Contact", href: "#contact-section" },
   ],
 };

@@ -166,10 +166,11 @@
 }
 
 /* ===== NAVIGATION ===== */
+html { scroll-padding-top: 88px; }
 .site-header {
   height: 71px;
   width: 100%;
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
@@ -227,23 +228,17 @@
   letter-spacing: 0.5px;
 }
 .main-nav li a {
-  display: block;
+  display: flex;
+  align-items: center;
   height: 71px;
-  line-height: 71px;
-  padding: 0 12px;
-  color: var(--color-text-secondary);
-  transition: all 0.3s ease-out;
+  padding: 0 clamp(8px, 1vw, 16px);
+  color: var(--color-text);
+  box-shadow: inset 0 -2px transparent;
+  transition: color 220ms ease, box-shadow 220ms ease;
 }
-.nav-solid .main-nav li a {
-  border-bottom: 3px solid transparent;
-}
-.main-nav li a:hover,
-.main-nav li a.active {
+.main-nav li a:is(:hover, :focus-visible, [aria-current]) {
   color: var(--color-accent-dark);
-}
-.nav-solid .main-nav li a:hover,
-.nav-solid .main-nav li a.active {
-  border-color: var(--color-accent);
+  box-shadow: inset 0 -2px var(--color-accent);
 }
 
 .mobile-nav-trigger {
@@ -266,8 +261,13 @@
   box-shadow: 0 5px 3px rgba(0, 0, 0, 0.1);
   z-index: 9998;
 }
-.mobile-nav.open {
-  display: block;
+@media (max-width: 960px) {
+  .mobile-nav.open {
+    display: block;
+    max-height: calc(100dvh - 71px);
+    overflow-y: auto;
+  }
+  .mobile-nav-trigger { width: 44px; }
 }
 .mobile-nav ul {
   list-style: none;
@@ -287,12 +287,13 @@
   font-size: 14px;
   font-weight: 600;
 }
-.mobile-nav a:hover {
-  background: #fafafa;
+.mobile-nav a:is(:hover, :focus-visible, [aria-current]) {
+  background: var(--color-bg-alt);
+  box-shadow: inset 3px 0 var(--color-accent);
   color: var(--color-accent-dark);
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 960px) {
   .main-nav {
     display: none;
   }
@@ -704,7 +705,7 @@
 }
 .skill-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
   gap: 14px;
 }
 .skill-card {
@@ -712,33 +713,45 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   min-height: 106px;
-  padding: 18px 12px;
+  min-width: 0;
+  padding: 16px 10px;
+  text-align: center;
+}
+.skill-card,
+.cloud-learning-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 10px;
-  text-align: center;
-  opacity: 1;
-  visibility: visible;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: background-color 240ms ease, border-color 240ms ease;
 }
-.skill-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
-  border-color: var(--color-accent);
-  opacity: 1;
-  visibility: visible;
+.skill-icon,
+.cloud-learning-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  transition: color 240ms ease;
 }
-.skill-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  margin-bottom: 10px;
-  pointer-events: none;
+@media (hover: hover) {
+  .skill-card:hover,
+  .cloud-learning-card:hover {
+    background: var(--color-bg-alt);
+    border-color: var(--color-accent);
+  }
+  .skill-card:hover .skill-icon {
+    color: var(--brand-color);
+  }
+  .cloud-learning-card:hover .cloud-learning-icon {
+    color: #ff9900;
+  }
 }
 .skill-name {
+  overflow-wrap: anywhere;
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
   color: var(--color-text-secondary);
@@ -762,33 +775,13 @@
   padding: 4px 10px;
 }
 .cloud-learning-card {
-  background: var(--color-bg-alt);
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
   padding: 22px 24px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.cloud-learning-card:hover {
-  border-color: var(--color-accent);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
 }
 .cloud-learning-top {
   display: flex;
   align-items: flex-start;
   gap: 16px;
   margin-bottom: 16px;
-}
-.cloud-learning-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  border-radius: 10px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  color: #d97706;
 }
 .cloud-learning-meta {
   flex: 1;
@@ -859,8 +852,11 @@
   }
 }
 @media screen and (max-width: 600px) {
+  .skill-category-header {
+    flex-wrap: wrap;
+  }
   .skill-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
     gap: 12px;
   }
   .skill-card {
@@ -1865,4 +1861,46 @@
   .animate-fade-in {
     opacity: 1;
   }
+}
+
+/* Volunteering feature */
+#blog {
+  display: grid;
+  grid-template-columns: 1fr 2.1fr 1.8fr;
+  align-items: center;
+  gap: clamp(24px, 3vw, 52px);
+  max-width: 1245px;
+  margin: auto;
+  padding: clamp(48px, 6vw, 92px) 24px;
+  background: white;
+}
+#blog blockquote {
+  font: italic clamp(24px, 2vw, 32px)/1.4 Georgia, serif;
+  border-left: 2px solid var(--color-accent);
+  padding-left: 18px;
+  margin: 0;
+}
+#blog .section-heading { margin: 0 0 20px; padding: 0; }
+#blog article > h3 { font: 700 21px/1.4 var(--font-display); }
+#blog p { font-size: 15px; line-height: 1.7; }
+#blog .event-role { margin: 10px 0; }
+#blog .event-role, #blog a { color: var(--color-accent-dark); font-weight: 700; }
+#blog a:hover { text-decoration: underline; }
+#blog dl {
+  display: flex;
+  justify-content: space-between;
+  border-block: 1px solid var(--color-border);
+  padding: 14px 0;
+  margin: 22px 0;
+  font-size: 13px;
+}
+#blog dl div { display: flex; flex-direction: column-reverse; }
+#blog dd { font: 700 26px var(--font-display); margin: 0; }
+#blog img { width: 100%; height: auto; }
+@media (max-width: 960px) {
+  #blog { grid-template-columns: 1fr 1fr; }
+  #blog blockquote { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  #blog { grid-template-columns: 1fr; }
 }

@@ -18,7 +18,7 @@ export type SkillCategory =
 
 export type SkillIconKey =
   | "python"
-  | "javascript"
+  | "java"
   | "typescript"
   | "django"
   | "fastapi"

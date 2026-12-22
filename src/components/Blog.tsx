@@ -1,68 +1,33 @@
-import { useState, useEffect } from "react";
-import { blogPosts } from "../data/blog";
-import BlogCard from "./BlogCard";
-import BlogDetail from "./BlogDetail";
-
 export default function Blog() {
-  const [activeSlug, setActiveSlug] = useState<string | null>(null);
-
-  const activePost = activeSlug
-    ? blogPosts.find((p) => p.slug === activeSlug) ?? null
-    : null;
-
-  // Lock body scroll when detail is open
-  useEffect(() => {
-    if (activePost) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [activePost]);
-
-  // Close on Escape
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveSlug(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
   return (
-    <section id="blog-section" className="blog-section">
-      <div className="row">
-        {/* Section heading */}
-        <div className="section-heading text-center">
-          <h3>BEYOND CODE</h3>
-          <h2 className="section-title">
-            Stories, Experiences &amp; Achievements
-          </h2>
-          <p className="blog-section__subtitle">
-            Explore my journey beyond development — events, leadership, learning
-            experiences and technical milestones.
-          </p>
+    <section id="blog" aria-labelledby="blog-title">
+      <blockquote>“Leadership starts with making sure everyone knows their part.”</blockquote>
+      <article>
+        <div className="section-heading">
+          <h3>VOLUNTEERING</h3>
+          <h2 className="section-title" id="blog-title">Blog</h2>
         </div>
-
-        {/* Blog grid */}
-        <div className="blog-grid">
-          {blogPosts.map((post) => (
-            <BlogCard
-              key={post.slug}
-              post={post}
-              featured={post.featured}
-              onReadMore={setActiveSlug}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Detail modal */}
-      {activePost && (
-        <BlogDetail post={activePost} onBack={() => setActiveSlug(null)} />
-      )}
+        <h3>BGMI Tournament – 1st Prize Distribution | Udaan – Techokraft 2026</h3>
+        <p className="event-role">BGMI Tournament Event In-Charge</p>
+        <p>
+          Presented the 1st Prize trophy, certificates, and prize pool to the
+          winning team of the BGMI Tournament at Udaan – Techokraft 2026. As the
+          BGMI Tournament Event In-Charge, I coordinated the event with a team of
+          16 volunteers and successfully managed 44 squads (176 participants)
+          from registration to prize distribution.
+        </p>
+        <dl>
+          <div><dt>Volunteers</dt><dd>16</dd></div>
+          <div><dt>Squads</dt><dd>44</dd></div>
+          <div><dt>Participants</dt><dd>176</dd></div>
+        </dl>
+        <a href="https://www.linkedin.com/in/sumit-pandey-018137296/details/volunteering-experiences/"
+          target="_blank" rel="noopener noreferrer">
+          View Experience on LinkedIn ›
+        </a>
+      </article>
+      <img src="/images/udaan-bgmi-2026.jpeg"
+        alt="BGMI winners receiving first prize at Udaan – Techokraft 2026" />
     </section>
   );
 }

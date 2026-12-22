@@ -14,16 +14,10 @@ export const skills: Skill[] = [
     color: "#3776AB",
   },
   {
-    name: "JavaScript",
+    name: "Java",
     category: "Programming Languages",
-    icon: "javascript",
-    color: "#C9A200",
-  },
-  {
-    name: "TypeScript",
-    category: "Programming Languages",
-    icon: "typescript",
-    color: "#3178C6",
+    icon: "java",
+    color: "#B44222",
   },
 
   // B. Backend Development
@@ -64,12 +58,6 @@ export const skills: Skill[] = [
     category: "Frontend Development",
     icon: "react",
     color: "#087EA4",
-  },
-  {
-    name: "TypeScript",
-    category: "Frontend Development",
-    icon: "typescript",
-    color: "#3178C6",
   },
 
   // D. Data Analytics and Visualization
